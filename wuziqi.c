@@ -10,23 +10,18 @@ int draw_chess(int row,int col);
 #define WHITE 1
 #define BLACK 2
 
-int board[ROW][COL];
+int board[ROW][COL] = EMPTY;
 
 int init_board()
 {
-    board[ROW][COL] = EMPTY ;
     int i, j;
-    for (i = 0; i < ROW; i++)
-        for (j = 0; j < COL; j++)
-            board[i][j] = EMPTY;
-
     printf(" ");
     for (j = 0; j < COL; j++) printf("%d ", j % 10);
     printf("\n");
 
     for (i = 0; i < ROW; i++)
     {
-        printf("%2d", i + 1);              // 行号提示（第一列）
+        printf("%2d", i + 1);       
         for (j = 0; j < COL; j++)
         {
             if (board[i][j] == EMPTY)
@@ -34,7 +29,7 @@ int init_board()
             else
                 draw_chess(i, j);
 
-            if (j < COL - 1) printf("─"); // 格点之间的横线
+            if (j < COL - 1) printf("─"); 
         }
         printf("\n");
     }
@@ -44,15 +39,15 @@ int init_board()
 
 void draw_board(int row, int col)
 {
-    if (row == 0 && col == 0)              printf("┌");
+    if (row == 0 && col == 0)              printf("┌");   // 四角
     else if (row == 0 && col == COL-1)     printf("┐");
     else if (row == ROW-1 && col == 0)     printf("└");
     else if (row == ROW-1 && col == COL-1) printf("┘");
     else if (row == 0)                     printf("┬");   // 顶边中间
     else if (row == ROW-1)                 printf("┴");   // 底边中间
-    else if (col == 0)                     printf("├");
-    else if (col == COL-1)                 printf("┤");
-    else                                   printf("┼");
+    else if (col == 0)                     printf("├");   // 两边
+    else if (col == COL-1)                 printf("┤"); 
+    else                                   printf("┼");   // 中间
 }
 
 int draw_chess(int row,int col)
